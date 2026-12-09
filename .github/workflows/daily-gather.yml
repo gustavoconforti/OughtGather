@@ -2,7 +2,7 @@ name: Daily Gather
 
 on:
   schedule:
-    - cron: '37 7 * * *'
+    - cron: '0 10 * * *'
   workflow_dispatch:  # 支持手动触发
   repository_dispatch:  # 支持 Cloudflare Workers 等外部触发
     types: [Daily_Gather_cf_triggerd]
@@ -130,7 +130,7 @@ jobs:
       - name: Run Ought Gather
         env:
           # 时区设置
-          TZ: Asia/Shanghai
+          TZ: America/Sao_Paulo
 
           # SMTP 配置（必需）
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
